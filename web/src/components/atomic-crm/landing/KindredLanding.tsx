@@ -20,6 +20,7 @@ import { useOnboarding } from "../onboarding/onboardingState";
 import { DATA_MODE, donorDeskMethods } from "../providers/local";
 import { SAMPLE_BUILD } from "../providers/local/config";
 import type { IngestResult } from "../providers/local/types";
+import { GatherlyDemoPage, GatherlyPublicNav } from "./GatherlyDemoPage";
 import "./kindred-landing.css";
 import {
   formatBytes,
@@ -36,11 +37,12 @@ const getHash = () => window.location.hash;
 
 /**
  * The bare app URL is always the landing (docs/plans/user-journey.md §3), whatever is in the database or this
- * browser's setup state; "#/welcome" shows it too. Every other hash is the app: #/onboarding, #/dashboard and
- * the workspace pages and deep links.
+ * browser's setup state; "#/welcome" shows it too. The public demo lives at "#/demo".
+ * Other hashes belong to the workspace, including onboarding and dashboard deep links.
  */
 export const KindredLandingGate = ({ children }: { children: ReactNode }) => {
   const hash = useSyncExternalStore(subscribeToHash, getHash, () => "");
+  if (hash === "#/demo") return <GatherlyDemoPage />;
   if (hash === "" || hash === "#" || hash === "#/welcome") return <KindredLanding />;
   return children;
 };
@@ -236,6 +238,7 @@ export const KindredLanding = ({
       className={`kindred-landing${areColorsPaused ? " colors-paused" : ""}`}
       aria-labelledby="kindred-heading"
     >
+      <GatherlyPublicNav currentPage="workspace" />
       <div className="kindred-landing-content">
         {DATA_MODE === "snapshot" && !onPreviewUpload && (
           <div className="fixed right-4 top-4 z-10">
