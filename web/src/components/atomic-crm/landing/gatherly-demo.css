@@ -6,7 +6,7 @@
   display: flex;
   gap: 2px;
   padding: 3px;
-  border: 1px solid #dcd6e4;
+  border: 1px solid #dddfe6;
   border-radius: 999px;
   background: #fff;
   transform: translateX(-50%);
@@ -19,7 +19,7 @@
   min-block-size: 44px;
   padding-inline: 15px;
   border-radius: 999px;
-  color: #4b4255;
+  color: #3f4653;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -27,17 +27,17 @@
 }
 
 .gatherly-public-nav a:hover {
-  background: #f5f0fc;
+  background: #f1f4fb;
 }
 
 .gatherly-public-nav a[aria-current="page"] {
-  background: #ede5f9;
-  color: #3c255c;
+  background: #e9efff;
+  color: #193d9b;
 }
 
 .gatherly-public-nav a:focus-visible,
-.gatherly-demo-cta:focus-visible {
-  outline: 2px solid #563584;
+.gatherly-demo a:focus-visible {
+  outline: 2px solid #1d48ba;
   outline-offset: 3px;
 }
 
@@ -46,144 +46,515 @@
 }
 
 .gatherly-demo {
-  --demo-ink: #221b2b;
-  --demo-muted: #574d62;
-  --demo-purple: #4f3277;
-  position: relative;
+  --showcase-ink: #171b23;
+  --showcase-muted: #515967;
+  --showcase-blue: #2551cf;
+  --showcase-border: #e5e8ef;
+  --showcase-gutter: clamp(1rem, 4.5vw, 4.5rem);
   min-block-size: 100svh;
-  padding: clamp(6.75rem, 12vw, 10rem) clamp(1.25rem, 5vw, 5rem) 4.5rem;
-  background: #faf8fd;
-  color: var(--demo-ink);
-  font-family: "Avenir Next", Avenir, "Inter Variable", sans-serif;
+  padding: clamp(0.75rem, 3.2vw, 3rem);
+  background: #eeedf0;
+  color: var(--showcase-ink);
+  font-family: "Inter Variable", "Avenir Next", Avenir, sans-serif;
 }
 
-.gatherly-demo-inner {
-  max-inline-size: 83rem;
+.gatherly-demo-site {
+  max-inline-size: 90rem;
   margin-inline: auto;
+  background: #fff;
+  border: 1px solid #e3e2e8;
+}
+
+.gatherly-demo-header,
+.gatherly-demo-hero,
+.gatherly-demo-workflows,
+.gatherly-demo-visit {
+  margin-inline: var(--showcase-gutter);
+}
+
+.gatherly-demo-header {
+  display: flex;
+  min-block-size: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.gatherly-demo-brand {
+  color: inherit;
+  font-size: 1.22rem;
+  font-weight: 740;
+  letter-spacing: -0.065em;
+  text-decoration: none;
+}
+
+.gatherly-demo .gatherly-public-nav {
+  position: static;
+  padding: 0;
+  gap: 0.2rem;
+  border: 0;
+  transform: none;
 }
 
 .gatherly-demo-hero {
+  padding-block-start: clamp(1.3rem, 3vw, 3rem);
+}
+
+.gatherly-demo-intro {
   display: grid;
-  grid-template-columns: minmax(0, 0.77fr) minmax(0, 1.23fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 0.92fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 7vw, 8rem);
+  margin-block-end: clamp(1.65rem, 3vw, 2.6rem);
 }
 
 .gatherly-demo h1,
 .gatherly-demo h2 {
   margin: 0;
-  line-height: 1.09;
+  font-weight: 620;
+  letter-spacing: -0.062em;
+  line-height: 1.03;
   text-wrap: balance;
 }
 
 .gatherly-demo h1 {
-  max-inline-size: 12ch;
-  font-size: clamp(2.65rem, 5vw, 5.1rem);
-  font-weight: 650;
-  letter-spacing: -0.064em;
+  font-size: clamp(2.72rem, 6.4vw, 6.5rem);
+  outline: none;
 }
 
-.gatherly-demo-hero p {
-  max-inline-size: 36ch;
-  margin: 1.5rem 0 1.75rem;
-  color: var(--demo-muted);
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
-  line-height: 1.6;
+.gatherly-demo h1 span {
+  display: block;
+  color: #606775;
+  font-weight: 480;
+}
+
+.gatherly-demo p {
+  margin: 0;
+  color: var(--showcase-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.gatherly-demo-intro-copy {
+  display: grid;
+  justify-items: end;
+  gap: 1.1rem;
+  padding-block-end: 0.25rem;
+  text-align: right;
+}
+
+.gatherly-demo-intro-copy p {
+  max-inline-size: 31ch;
 }
 
 .gatherly-demo-cta {
   display: inline-flex;
-  align-items: center;
   min-block-size: 48px;
-  padding: 0.7rem 1.25rem;
-  border-radius: 0.65rem;
-  background: var(--demo-purple);
+  align-items: center;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: var(--showcase-blue);
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.925rem;
   font-weight: 650;
   text-decoration: none;
+  transition: background-color
+    calc(var(--duration-fast, 120ms) * var(--motion-scale, 1));
 }
 
 .gatherly-demo-cta:hover {
-  background: #3b235e;
+  background: #193da7;
 }
 
-.gatherly-demo-preview {
+.gatherly-demo-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-block-size: clamp(26rem, 46vw, 37rem);
+  place-items: start center;
+  overflow: clip;
   margin: 0;
-  padding: clamp(0.55rem, 1.25vw, 1rem);
-  border: 1px solid #e4d8f3;
-  border-radius: clamp(0.8rem, 2vw, 1.5rem);
-  background: #ece3fa;
+  border-radius: 0.85rem;
+  background:
+    radial-gradient(
+      ellipse at 50% 43%,
+      #bbc8e4 0%,
+      #dce3f0 29%,
+      transparent 67%
+    ),
+    linear-gradient(#f5f6f8, #f9fafc 86%, #fff);
 }
 
-.gatherly-demo-preview img {
+.gatherly-demo-stage::after {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  block-size: 28%;
+  background: linear-gradient(transparent, #fff);
+  content: "";
+  pointer-events: none;
+}
+
+.gatherly-device-motion {
+  margin-block-start: clamp(2rem, 5vw, 4.75rem);
+  transform: rotate(-9deg);
+  transform-origin: center 65%;
+}
+
+.gatherly-device {
+  position: relative;
+  inline-size: clamp(12.75rem, 23vw, 19.5rem);
+  padding: 23px 7px 8px;
+  overflow: hidden;
+  border: 1px solid #383c45;
+  border-radius: clamp(1.65rem, 4vw, 2.5rem);
+  background: #181b22;
+  box-shadow:
+    0 0 0 3px #fff9,
+    12px 28px 68px #28354c59;
+}
+
+.gatherly-device::before {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: calc(50% - 20px);
+  inline-size: 40px;
+  block-size: 5px;
+  border-radius: 999px;
+  background: #49505a;
+  content: "";
+}
+
+.gatherly-device img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  border: 1px solid #dcd5e5;
-  border-radius: 0.6rem;
+  border-radius: 0.9rem 0.9rem 1.55rem 1.55rem;
   background: #fff;
 }
 
-.gatherly-demo-preview figcaption {
-  padding: 0.6rem 0.3rem 0;
-  color: #534361;
+.gatherly-stage-note {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #e6eaf3;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 12px 34px #344d761c;
+}
+
+.gatherly-stage-note-gifts {
+  inset-block-start: 29%;
+  inset-inline-end: 64%;
+}
+
+.gatherly-stage-note-matches {
+  inset-block-start: 64%;
+  inset-inline-start: 64%;
+}
+
+.gatherly-stage-note strong,
+.gatherly-stage-note span {
+  display: block;
+  line-height: 1.35;
+}
+
+.gatherly-stage-note strong {
   font-size: 0.875rem;
 }
 
+.gatherly-stage-note span {
+  margin-block-start: 2px;
+  color: var(--showcase-muted);
+  font-size: 0.8rem;
+}
+
+.gatherly-stage-note svg,
+.gatherly-feature > svg {
+  flex: 0 0 auto;
+  color: var(--showcase-blue);
+}
+
 .gatherly-demo-workflows {
-  margin-top: clamp(3.5rem, 8vw, 7.5rem);
-  padding-top: clamp(2rem, 5vw, 4rem);
-  border-top: 1px solid #e4dbe9;
+  padding-block: clamp(2.75rem, 7vw, 6rem);
 }
 
-.gatherly-demo-workflows h2 {
-  max-inline-size: 22ch;
-  font-size: clamp(2rem, 3.1vw, 3.2rem);
-  font-weight: 650;
-  letter-spacing: -0.049em;
+.gatherly-demo-section-heading {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-inline-size: 39rem;
+  margin: 0 auto clamp(1.8rem, 4vw, 3rem);
+  text-align: center;
 }
 
-.gatherly-demo-workflows ul {
+.gatherly-demo h2 {
+  font-size: clamp(2.05rem, 3.85vw, 3.95rem);
+}
+
+.gatherly-feature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 4vw, 3.25rem);
+  gap: clamp(0.65rem, 1.4vw, 1.2rem);
   padding: 0;
-  margin: 2.25rem 0 0;
+  margin: 0;
   list-style: none;
 }
 
-.gatherly-demo-workflows li {
-  padding-block-start: 1.15rem;
-  border-top: 1px solid #dcd1e6;
+.gatherly-feature {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 17rem;
+  padding: clamp(1.05rem, 2vw, 1.65rem);
+  border: 1px solid var(--showcase-border);
+  border-radius: 0.95rem;
+  background: #fbfcfe;
 }
 
-.gatherly-demo-workflows svg {
-  color: var(--demo-purple);
-}
-
-.gatherly-demo-workflows h3 {
-  margin: 0.75rem 0 0.45rem;
-  font-size: 1.14rem;
+.gatherly-feature h3 {
+  margin: 0.85rem 0 0.45rem;
+  font-size: clamp(1.1rem, 1.7vw, 1.38rem);
   font-weight: 650;
-  line-height: 1.3;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
 }
 
-.gatherly-demo-workflows p {
-  max-inline-size: 38ch;
+.gatherly-feature p {
+  margin-block-end: 1.15rem;
+  font-size: 0.925rem;
+}
+
+.gatherly-feature-art {
+  display: grid;
+  min-block-size: 5.6rem;
+  place-items: center;
+  margin-block-start: auto;
+  padding: 0.65rem;
+  border-radius: 0.62rem;
+  background: #edf2ff;
+  color: #1e3c87;
+  font-size: 0.85rem;
+  font-weight: 620;
+}
+
+.gatherly-feature-art-files,
+.gatherly-feature-art-outreach {
+  background: #f0f2f7;
+  color: #394355;
+}
+
+.gatherly-feature-art-gifts {
+  background: #eaf4f8;
+  color: #19576c;
+}
+
+.gatherly-file-stack,
+.gatherly-preview-week,
+.gatherly-preview-review {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.gatherly-file-stack span,
+.gatherly-preview-week span,
+.gatherly-preview-review span,
+.gatherly-preview-question {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #d8e0f0;
+  border-radius: 0.38rem;
+  background: #fff;
+  text-align: center;
+}
+
+.gatherly-preview-week span:nth-child(3),
+.gatherly-preview-review span:last-child {
+  border-color: #b9caef;
+  background: #dae5ff;
+}
+
+.gatherly-preview-count {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.gatherly-preview-count strong {
+  font-size: 2.25rem;
+  font-weight: 620;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.gatherly-demo-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  padding-block: clamp(2rem, 5vw, 4.75rem);
+  border-block-start: 1px solid var(--showcase-border);
+}
+
+.gatherly-demo-visit p {
+  max-inline-size: 43ch;
+  margin-block-start: 1.15rem;
+}
+
+.gatherly-demo-visit .gatherly-demo-sample-note {
+  font-size: 0.925rem;
+  font-weight: 620;
+}
+
+.gatherly-demo-links {
+  display: grid;
+  justify-items: start;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  list-style: none;
+}
+
+.gatherly-demo-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: #1d45b0;
+  font-weight: 620;
+  text-underline-offset: 3px;
+}
+
+.gatherly-demo-desktop {
   margin: 0;
-  color: var(--demo-muted);
-  font-size: 1rem;
-  line-height: 1.6;
 }
 
-@media (max-width: 800px) {
-  .gatherly-demo-hero {
+.gatherly-demo-desktop img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--showcase-border);
+  border-radius: 0.85rem;
+}
+
+.gatherly-demo-desktop figcaption {
+  margin-block-start: 0.55rem;
+  color: var(--showcase-muted);
+  font-size: 0.875rem;
+}
+
+.gatherly-device {
+  animation: gatherly-device-enter calc(720ms * var(--motion-scale, 1))
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gatherly-stage-note {
+  animation: gatherly-note-enter calc(580ms * var(--motion-scale, 1))
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(160ms * var(--motion-scale, 1));
+}
+
+.gatherly-stage-note-matches {
+  animation-delay: calc(245ms * var(--motion-scale, 1));
+}
+
+@keyframes gatherly-device-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2.1rem) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gatherly-note-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .gatherly-device-motion {
+    animation: gatherly-stage-depth 1ms linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px clamp(360px, 50vw, 720px);
+  }
+
+  .gatherly-feature {
+    animation: gatherly-feature-arrive 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
+
+@keyframes gatherly-stage-depth {
+  from {
+    transform: translateY(1.75rem) rotate(-15deg) scale(0.94);
+  }
+  55% {
+    transform: rotate(-8deg) scale(1);
+  }
+  to {
+    transform: translateY(2.5rem) rotate(-4deg) scale(1.04);
+  }
+}
+
+@keyframes gatherly-feature-arrive {
+  from {
+    transform: translateY(1.05rem) scale(0.99);
+  }
+  to {
+    transform: none;
+  }
+}
+
+:root[data-motion="reduce"]
+  :is(
+    .gatherly-device-motion,
+    .gatherly-device,
+    .gatherly-stage-note,
+    .gatherly-feature
+  ) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"])
+    :is(
+      .gatherly-device-motion,
+      .gatherly-device,
+      .gatherly-stage-note,
+      .gatherly-feature
+    ) {
+    animation: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .gatherly-demo-intro,
+  .gatherly-demo-visit {
     grid-template-columns: 1fr;
   }
 
-  .gatherly-demo h1 {
-    max-inline-size: 16ch;
+  .gatherly-demo-intro-copy {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .gatherly-demo-intro-copy p {
+    max-inline-size: 41ch;
+  }
+
+  .gatherly-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -194,7 +565,54 @@
     transform: none;
   }
 
-  .gatherly-demo-workflows ul {
+  .gatherly-demo {
+    padding: 0;
+  }
+
+  .gatherly-demo-site {
+    border: 0;
+  }
+
+  .gatherly-demo-header {
+    min-block-size: 3.8rem;
+  }
+
+  .gatherly-demo .gatherly-public-nav a {
+    padding-inline: 0.7rem;
+  }
+
+  .gatherly-demo-stage {
+    min-block-size: 27rem;
+  }
+
+  .gatherly-device {
+    inline-size: 11.8rem;
+  }
+
+  .gatherly-stage-note {
+    max-inline-size: min(10rem, 52%);
+    padding: 0.55rem 0.6rem;
+  }
+
+  .gatherly-stage-note-gifts {
+    inset-block-start: 38%;
+    inset-inline: 0.35rem auto;
+  }
+
+  .gatherly-stage-note-matches {
+    inset-block-start: 68%;
+    inset-inline: auto 0.35rem;
+  }
+
+  .gatherly-stage-note svg {
+    display: none;
+  }
+
+  .gatherly-feature-grid {
     grid-template-columns: 1fr;
+  }
+
+  .gatherly-feature {
+    min-block-size: auto;
   }
 }

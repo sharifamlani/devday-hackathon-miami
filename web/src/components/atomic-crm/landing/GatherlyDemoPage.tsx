@@ -1,5 +1,12 @@
 import { useEffect, useRef } from "react";
-import { Files, HeartHandshake, ListChecks } from "lucide-react";
+import {
+  Activity,
+  CalendarDays,
+  CopyCheck,
+  FileSpreadsheet,
+  MessageSquareText,
+  Send,
+} from "lucide-react";
 
 import { SAMPLE_BUILD } from "../providers/local/config";
 import "./gatherly-demo.css";
@@ -24,24 +31,88 @@ export const GatherlyPublicNav = ({
 
 const workflows = [
   {
-    icon: Files,
-    title: "Bring donor records together",
+    icon: FileSpreadsheet,
+    title: "Start with the files you have",
     description:
-      "Start with the spreadsheets and notes you already have. Review suggested duplicates and keep each donor’s giving history together.",
+      "Bring spreadsheets, Word tables, and notes into one donor workspace. Review the structured records before moving on.",
+    visual: "files",
   },
   {
-    icon: HeartHandshake,
-    title: "Spot missed gifts sooner",
+    icon: CopyCheck,
+    title: "Clean up duplicate records",
     description:
-      "See which regular gifts are late or failed so you know who may need a check-in.",
+      "See possible matches side by side. Review suggested merges and keep the donor’s giving history together.",
+    visual: "matches",
   },
   {
-    icon: ListChecks,
-    title: "Plan the follow-up",
+    icon: Activity,
+    title: "Catch late and failed gifts",
     description:
-      "See outreach tasks next to your calendar. Ask Gatherly to draft a message, then review it before sending.",
+      "See when a regular gift is overdue or a payment failed, then prioritize the right check-in.",
+    visual: "gifts",
   },
-];
+  {
+    icon: CalendarDays,
+    title: "Plan the next follow-up",
+    description:
+      "Keep outreach tasks next to events on the calendar. Open a day, see what’s due, and review the event audience.",
+    visual: "calendar",
+  },
+  {
+    icon: MessageSquareText,
+    title: "Ask about your donors",
+    description:
+      "Start with a question, see how Gatherly interpreted it, and explore the records behind the answer.",
+    visual: "ask",
+  },
+  {
+    icon: Send,
+    title: "Review outreach before sending",
+    description:
+      "Prepare donor messages and event invitations. Review the draft and audience before approving outreach in the connected app.",
+    visual: "outreach",
+  },
+] as const;
+
+const previews = {
+  files: (
+    <div className="gatherly-file-stack">
+      <span>Donor spreadsheet</span>
+      <span>Meeting notes</span>
+      <span>Giving history</span>
+    </div>
+  ),
+  matches: (
+    <div className="gatherly-preview-count">
+      <strong>9</strong>
+      <span>Possible duplicates</span>
+    </div>
+  ),
+  gifts: (
+    <div className="gatherly-preview-count">
+      <strong>5</strong>
+      <span>Regular gifts look late</span>
+    </div>
+  ),
+  calendar: (
+    <div className="gatherly-preview-week">
+      {["Mon", "Tue", "Wed", "Thu", "Fri"].map((day) => (
+        <span key={day}>{day}</span>
+      ))}
+    </div>
+  ),
+  ask: (
+    <div className="gatherly-preview-question">
+      What should I know about a donor?
+    </div>
+  ),
+  outreach: (
+    <div className="gatherly-preview-review">
+      <span>Draft ready</span>
+      <span>Awaiting review</span>
+    </div>
+  ),
+};
 
 export const GatherlyDemoPage = () => {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -53,50 +124,130 @@ export const GatherlyDemoPage = () => {
 
   return (
     <main className="gatherly-demo" aria-labelledby="gatherly-demo-title">
-      <GatherlyPublicNav currentPage="demo" />
-      <div className="gatherly-demo-inner">
+      <div className="gatherly-demo-site">
+        <header className="gatherly-demo-header">
+          <a className="gatherly-demo-brand" href="#/welcome">
+            gatherly
+          </a>
+          <GatherlyPublicNav currentPage="demo" />
+        </header>
         <section
           className="gatherly-demo-hero"
           aria-labelledby="gatherly-demo-title"
         >
-          <div>
+          <div className="gatherly-demo-intro">
             <h1 id="gatherly-demo-title" ref={heading} tabIndex={-1}>
-              Know which donors need to hear from you.
+              Know who needs <span>to hear from you.</span>
             </h1>
-            <p>
-              Gatherly brings donor records, giving history, and outreach into
-              one workspace for nonprofit teams.
-            </p>
-            <a className="gatherly-demo-cta" href="#/dashboard">
-              {SAMPLE_BUILD ? "Open sample workspace" : "Open workspace"}
-            </a>
+            <div className="gatherly-demo-intro-copy">
+              <p>
+                Gatherly helps nonprofit teams organize donor records, spot
+                missed gifts, and decide who to reach out to next.
+              </p>
+              <a className="gatherly-demo-cta" href="#/dashboard">
+                {SAMPLE_BUILD ? "Try the sample workspace" : "Open workspace"}
+              </a>
+            </div>
           </div>
-          <figure className="gatherly-demo-preview">
-            <img
-              src="./demo/gatherly-dashboard.jpg"
-              width={1280}
-              height={800}
-              alt="Gatherly’s dashboard shows late gifts, possible duplicates, upcoming events, and outreach tasks."
-            />
-            <figcaption>Gatherly dashboard with sample data</figcaption>
+          <figure
+            className="gatherly-demo-stage"
+            aria-label="Gatherly on a phone"
+          >
+            <div className="gatherly-device-motion">
+              <div className="gatherly-device">
+                <img
+                  src="./demo/gatherly-mobile.jpg"
+                  width={390}
+                  height={844}
+                  alt="Gatherly’s sample dashboard on a phone"
+                  fetchPriority="high"
+                />
+              </div>
+            </div>
+            <div className="gatherly-stage-note gatherly-stage-note-gifts">
+              <Activity size={20} aria-hidden="true" />
+              <div>
+                <strong>5 regular gifts</strong>
+                <span>Look late in the sample</span>
+              </div>
+            </div>
+            <div className="gatherly-stage-note gatherly-stage-note-matches">
+              <CopyCheck size={20} aria-hidden="true" />
+              <div>
+                <strong>9 possible duplicates</strong>
+                <span>Ready for review</span>
+              </div>
+            </div>
           </figure>
         </section>
         <section
           className="gatherly-demo-workflows"
           aria-labelledby="gatherly-demo-workflows"
         >
-          <h2 id="gatherly-demo-workflows">
-            From a donor list to your next conversation
-          </h2>
-          <ul>
-            {workflows.map(({ icon: Icon, title, description }) => (
-              <li key={title}>
-                <Icon aria-hidden="true" size={24} strokeWidth={1.65} />
+          <div className="gatherly-demo-section-heading">
+            <h2 id="gatherly-demo-workflows">
+              From donor records to your next conversation
+            </h2>
+            <p>See what to check, who to call, and what needs approval.</p>
+          </div>
+          <ul className="gatherly-feature-grid" role="list">
+            {workflows.map(({ icon: Icon, title, description, visual }) => (
+              <li className="gatherly-feature" key={visual}>
+                <Icon aria-hidden="true" size={21} strokeWidth={1.7} />
                 <h3>{title}</h3>
                 <p>{description}</p>
+                <div
+                  className={`gatherly-feature-art gatherly-feature-art-${visual}`}
+                  aria-hidden="true"
+                >
+                  {previews[visual]}
+                </div>
               </li>
             ))}
           </ul>
+        </section>
+        <section
+          className="gatherly-demo-visit"
+          aria-labelledby="gatherly-demo-visit"
+        >
+          <div>
+            <h2 id="gatherly-demo-visit">
+              See what the team can do in one workspace.
+            </h2>
+            <p>
+              Track progress against your goal, open the impact notes behind the
+              numbers, and see what the day’s briefing recommends. A connected
+              workspace also supports dictation and call notes.
+            </p>
+            {SAMPLE_BUILD && (
+              <>
+                <p className="gatherly-demo-sample-note">
+                  The public workspace uses read-only sample data.
+                </p>
+                <ul className="gatherly-demo-links" role="list">
+                  <li>
+                    <a href="#/contacts">Browse donor records</a>
+                  </li>
+                  <li>
+                    <a href="#/calendar">Explore the calendar</a>
+                  </li>
+                  <li>
+                    <a href="#/ask">Try sample questions</a>
+                  </li>
+                </ul>
+              </>
+            )}
+          </div>
+          <figure className="gatherly-demo-desktop">
+            <img
+              src="./demo/gatherly-dashboard.jpg"
+              width={1280}
+              height={800}
+              alt="Gatherly’s dashboard shows fundraising progress, outreach tasks, gift alerts, and upcoming events."
+              loading="lazy"
+            />
+            <figcaption>Gatherly dashboard with sample data</figcaption>
+          </figure>
         </section>
       </div>
     </main>
