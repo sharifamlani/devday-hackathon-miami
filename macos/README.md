@@ -19,6 +19,8 @@ The script builds the existing web source with Vite, bundles sample files and as
 
 The smoke test submits a real prompt to the on-device model from the bundled WebKit app using temporary demo data.
 
+**Navigate → Demo Home** opens the bundled promotional page. **Navigate → Donor Workspace** returns to the dashboard. **Navigate → Open Public Gatherly Site** opens the hosted demo in the default browser. Each copy starts from the same fictional snapshot and keeps its own edits.
+
 The **On-device agent** status appears in the lower right when Apple’s model is ready. Try “Which donors have a gift alert?” and “Draft a follow-up email for Hye-jin Park.” Review the generated draft on her profile. Changes stay on the current Mac and can be cleared from the demo menu.
 
 ## How it runs

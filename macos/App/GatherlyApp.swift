@@ -7,6 +7,7 @@ import WebKit
 @main
 final class GatherlyApp: NSObject, NSApplicationDelegate {
     private var window: NSWindow!
+    private var workspace: WKWebView!
     private let smokeTest = CommandLine.arguments.contains("--smoke-test")
     private var testingStarted = false
     private let logger = Logger(subsystem: "com.vicerobotics.gatherly", category: "workspace")
@@ -31,6 +32,7 @@ final class GatherlyApp: NSObject, NSApplicationDelegate {
         )
         let initialFrame = NSRect(x: 0, y: 0, width: 1280, height: 840)
         let webView = WKWebView(frame: initialFrame, configuration: configuration)
+        workspace = webView
         webView.autoresizingMask = [.width, .height]
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -82,7 +84,32 @@ final class GatherlyApp: NSObject, NSApplicationDelegate {
         editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
         editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
         editMenu.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        let navigation = NSMenuItem()
+        root.addItem(navigation)
+        let navigationMenu = NSMenu(title: "Navigate")
+        navigation.submenu = navigationMenu
+        navigationMenu.addItem(withTitle: "Donor Workspace", action: #selector(showDashboard), keyEquivalent: "1").target = self
+        navigationMenu.addItem(withTitle: "Demo Home", action: #selector(showDemoHome), keyEquivalent: "2").target = self
+        navigationMenu.addItem(.separator())
+        navigationMenu.addItem(withTitle: "Open Public Gatherly Site", action: #selector(openPublicSite), keyEquivalent: "").target = self
         NSApp.mainMenu = root
+    }
+
+    @objc private func showDashboard() {
+        show(BundledSite.dashboard)
+    }
+
+    @objc private func showDemoHome() {
+        show(BundledSite.demoHome)
+    }
+
+    private func show(_ url: URL) {
+        if window.contentView !== workspace { window.contentView = workspace }
+        workspace.load(URLRequest(url: url))
+    }
+
+    @objc private func openPublicSite() {
+        NSWorkspace.shared.open(URL(string: "https://kindred-donor-outreach-demo.c-gonzalez3.chatgpt.site/")!)
     }
 }
 
@@ -172,6 +199,7 @@ extension GatherlyApp: WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
 private final class BundledSite: NSObject, WKURLSchemeHandler {
     static let scheme = "gatherly"
     static let dashboard = URL(string: "gatherly://app/#/dashboard")!
+    static let demoHome = URL(string: "gatherly://app/#/welcome")!
     private let root: URL
     private let logger = Logger(subsystem: "com.vicerobotics.gatherly", category: "assets")
 
