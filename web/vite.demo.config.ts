@@ -14,7 +14,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    visualizer({
+    process.env.VITE_IS_MACOS !== "true" && visualizer({
       open: false,
       filename: "./dist/stats.html",
     }),

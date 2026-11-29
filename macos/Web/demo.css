@@ -1,0 +1,10 @@
+#gatherly-demo{position:fixed;z-index:60;right:1rem;bottom:1rem;max-width:calc(100vw - 2rem);font:500 13px/1.4 system-ui,sans-serif;color:#242526;text-align:left;color-scheme:light}
+#gatherly-demo summary{display:block;width:max-content;margin-left:auto;padding:.5rem .8rem;border:1px solid #ddd8c9;border-radius:999px;background:#fffbee;cursor:pointer;box-shadow:0 3px 14px #28211a1a}
+#gatherly-demo summary::-webkit-details-marker{display:none}
+#gatherly-demo summary:before{content:"";display:inline-block;width:.45rem;height:.45rem;margin-right:.4rem;border-radius:50%;background:#75884b;vertical-align:.1rem}
+#gatherly-demo .gatherly-demo-panel{position:absolute;right:0;bottom:2.65rem;width:min(18rem,calc(100vw - 2rem));box-sizing:border-box;padding:.9rem 1rem;border:1px solid #ddd8c9;border-radius:1rem;background:#fffdf6;box-shadow:0 8px 30px #28211a26}
+#gatherly-demo p{margin:0 0 .65rem}
+#gatherly-demo p:empty{display:none}
+#gatherly-demo p:last-child{margin:.65rem 0 0}
+#gatherly-demo a,#gatherly-demo button{display:block;cursor:pointer;margin:.4rem 0 0;line-height:1.4;color:#353b28;text-decoration:underline;text-underline-offset:.14em}
+#gatherly-demo button{border:0;background:none;padding:0;font:inherit}

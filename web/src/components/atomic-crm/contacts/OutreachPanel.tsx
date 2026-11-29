@@ -175,7 +175,9 @@ export const SampleHistoryBadge = () => (
 );
 
 const SendPolicy = ({ isStar }: { isStar: boolean }) =>
-  isStar ? (
+  import.meta.env.VITE_IS_MACOS === "true" ? (
+    <p className="text-xs text-muted-foreground">Approving a draft saves it in this demo.</p>
+  ) : isStar ? (
     <p className="rounded-[18px] bg-brand-soft px-4 py-2.5 text-xs font-medium text-brand-soft-foreground">
       ★ Big donor: never sent automatically. A person reviews, approves and
       sends.
