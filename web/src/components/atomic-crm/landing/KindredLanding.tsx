@@ -241,7 +241,7 @@ export const KindredLanding = ({
       <GatherlyPublicNav currentPage="workspace" />
       <div className="kindred-landing-content">
         {DATA_MODE === "snapshot" && !onPreviewUpload && (
-          <div className="fixed right-4 top-4 z-10">
+          <div className="kindred-sample-badge fixed right-4 top-4 z-10">
             <Badge
               variant="outline"
               title="Read-only sample export. Not real donor records."

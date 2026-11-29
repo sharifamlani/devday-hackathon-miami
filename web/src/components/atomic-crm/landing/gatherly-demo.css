@@ -147,6 +147,10 @@
   max-inline-size: 31ch;
 }
 
+.gatherly-demo-intro-copy .gatherly-demo-beta-note {
+  font-size: 0.875rem;
+}
+
 .gatherly-demo-cta {
   display: inline-flex;
   min-block-size: 48px;
@@ -577,8 +581,9 @@
     min-block-size: 3.8rem;
   }
 
-  .gatherly-demo .gatherly-public-nav a {
-    padding-inline: 0.7rem;
+  .gatherly-public-nav a {
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
   }
 
   .gatherly-demo-stage {
@@ -614,5 +619,23 @@
 
   .gatherly-feature {
     min-block-size: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .gatherly-demo-header {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-block: 0.75rem;
+  }
+
+  .kindred-landing:has(> .gatherly-public-nav) {
+    padding-block-start: 110px;
+  }
+
+  .kindred-sample-badge {
+    inset-block-start: 68px;
   }
 }

@@ -26,6 +26,12 @@ export const GatherlyPublicNav = ({
     <a href="#/demo" aria-current={currentPage === "demo" ? "page" : undefined}>
       Demo
     </a>
+    <a
+      href="https://testflight.apple.com/join/A7EzzzVY"
+      aria-label="Mac beta on TestFlight"
+    >
+      Mac beta
+    </a>
   </nav>
 );
 
@@ -147,6 +153,10 @@ export const GatherlyDemoPage = () => {
               <a className="gatherly-demo-cta" href="#/dashboard">
                 {SAMPLE_BUILD ? "Try the sample workspace" : "Open workspace"}
               </a>
+              <p className="gatherly-demo-beta-note">
+                Mac beta requires Apple silicon, macOS 26 or later, and Apple
+                Intelligence. Check TestFlight for availability.
+              </p>
             </div>
           </div>
           <figure
