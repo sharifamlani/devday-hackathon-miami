@@ -433,3 +433,8 @@
   .gl .slide-text { font-size: 15px; }
   .gl .rec.tilt-r { transform: rotate(1.3deg) translateX(4px); }
 }
+
+/* The value proposition heading over the demo: two lines at the natural pause on wide screens; phones wrap freely. */
+.gl .h2.value-prop { max-width: none; }
+.gl .section-head.wide { max-width: 64rem; }
+@media (min-width: 721px) { .gl .h2.value-prop span { display: block; } }

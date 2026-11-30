@@ -18,7 +18,7 @@ VIEWPORTS = [("desktop", 1440, 900), ("phone", 390, 844)]
 EXPECTED = [
     "Know who needs to hear from you.",
     "Donors rarely say goodbye. They just stop giving.",
-    "Watch it work. Then try it yourself.",
+    "Gatherly runs your fundraising so you can run your mission.",
     "Turn messy files into a clean, organized CRM",
     "Bring your donor list.",
 ]
