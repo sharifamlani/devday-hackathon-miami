@@ -14,9 +14,10 @@
       <div class="ba" id="ba" data-mode="before">
         <article class="panel">
           <h3>Same donor, two records</h3>
-          <div class="state before">
-            <div class="rec"><span class="av">BN</span><span><b>Bob Nguyen</b><small>bob.nguyen.home@example.com · 1 gift</small></span><span class="src">Check log</span></div>
-            <div class="rec"><span class="av">RN</span><span><b>Robert Nguyen</b><small>robert.nguyen@example.org · 17 gifts</small></span><span class="src">Give Miami Day</span></div>
+          <div class="state before mess">
+            <div class="rec tilt-l"><span class="av">BN</span><span><b>Bob Nguyen</b><small>1 gift · check log</small></span><span class="red-flag">Asked twice</span></div>
+            <div class="rec tilt-r"><span class="av">RN</span><span><b>Robert Nguyen</b><small>17 gifts · Give Miami Day</small></span><span class="red-flag">No thank-you</span></div>
+            <p class="cost">Same person. His history is split in two.</p>
           </div>
           <div class="state after">
             <div class="rec merged"><span class="av">RN</span><span><b>Robert Nguyen</b><small>18 gifts · both emails kept</small></span><span class="pill ok">Merged</span></div>
@@ -29,7 +30,7 @@
             <div class="m"><i>✓</i>Jun</div><div class="m"><i>✓</i>Jul</div><div class="m"><i>✓</i>Aug</div>
             <div class="m"><i>✓</i>Sep</div><div class="m bad"><i>!</i>Oct</div><div class="m gone"><i>·</i>Nov</div>
           </div>
-          <div class="state before"><div class="verdict quiet">October's gift didn't go through. No one called.</div></div>
+          <div class="state before"><div class="verdict alarm">October's card was declined. Nobody called.<span>A $40 monthly gift, gone quietly</span></div></div>
           <div class="state after"><div class="verdict task">Call Hye-jin Park · gift failed<span class="go">Call</span></div></div>
         </article>
       </div>
@@ -42,12 +43,14 @@
       <div class="section-head">
         <h2 class="h2">Watch it work. Then try it yourself.</h2>
       </div>
+      <div class="slides" id="slides" role="tablist" aria-label="What Gatherly does"></div>
+      <p class="slide-text" id="slide-text" aria-live="polite"></p>
       <div class="window">
         <div class="chrome">
           <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="addr" id="addr">gatherly · Home</span>
           <span class="chrome-actions">
-            <button class="reset" type="button" id="tour-btn" aria-pressed="true">Pause tour</button>
+            <button class="reset" type="button" id="tour-btn" aria-pressed="true">Pause</button>
             <button class="reset" type="button" id="reset">Reset demo</button>
             <a class="open-app" href="#/dashboard">Open the full app →</a>
           </span>
