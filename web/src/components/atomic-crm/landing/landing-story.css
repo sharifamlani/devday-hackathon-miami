@@ -397,3 +397,39 @@
   .gl .chrome { padding-inline: 12px; }
   .gl .chrome-actions .reset, .gl .chrome-actions .open-app { font-size: 12px; }
 }
+
+/* Nov 29 feedback ------------------------------------------------------------------------------------------- */
+/* Softer yellow: the drift is gentler, and the hero's bottom edge fades into the page instead of stopping. */
+.gl .kindred-landing::before { opacity: 0.6; filter: saturate(0.9); }
+.gl .kindred-landing::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0 0; block-size: 55%; background: linear-gradient(to bottom, rgb(255 255 255 / 0%), #fff 92%); pointer-events: none; }
+
+/* Without Gatherly looks like the mess it is; with Gatherly looks settled. */
+.gl .ba .panel { transition: background-color .3s ease; }
+.gl .ba[data-mode="before"] .panel { background: #f7eee8; }
+.gl .ba[data-mode="after"] .panel { background: #eef2e8; }
+.gl .mess { gap: 10px; padding: 4px 2px; }
+.gl .rec.tilt-l { transform: rotate(-1.6deg); box-shadow: 0 6px 14px -10px rgb(36 39 40 / 40%); }
+.gl .rec.tilt-r { transform: rotate(1.3deg) translateX(10px); box-shadow: 0 6px 14px -10px rgb(36 39 40 / 40%); }
+.gl .red-flag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bad-bg); color: var(--bad); white-space: nowrap; }
+.gl .cost { font-size: 13px; font-weight: 600; color: var(--bad); }
+.gl .verdict.alarm { display: grid; gap: 2px; background: var(--paper); color: var(--bad); box-shadow: 0 0 0 1.5px var(--bad) inset; }
+.gl .verdict.alarm span { font-size: 13px; font-weight: 500; color: #7a4a44; }
+.gl .ba[data-mode="before"] .m.bad i, .gl .ba[data-mode="before"] .m.gone i { border-color: var(--bad); }
+
+/* Feature slides above the demo window */
+.gl .slides { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
+.gl .slide { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 8px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.gl .slide b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); font-size: 12px; color: var(--olive-deep); }
+.gl .slide:hover { border-color: var(--olive); }
+.gl .slide[aria-selected="true"] { border-color: var(--ink); color: var(--ink); }
+.gl .slide[aria-selected="true"] b { background: var(--ink); border-color: var(--ink); color: #fff; }
+.gl .slide i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--olive); }
+.gl .slide[aria-selected="true"] i { animation: fill var(--dur, 6s) linear both; }
+.gl .slides.paused .slide i { animation-play-state: paused; }
+.gl .slide-text { max-width: 40rem; min-height: 3em; margin: 14px auto 0; color: #545b51; font-size: 17px; text-align: center; }
+@media (max-width: 720px) {
+  .gl .slides { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .gl .slide { flex: none; }
+  .gl .slide-text { font-size: 15px; }
+  .gl .rec.tilt-r { transform: rotate(1.3deg) translateX(4px); }
+}

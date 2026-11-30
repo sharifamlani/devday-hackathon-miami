@@ -387,16 +387,37 @@ export function mountLandingStory(root, DATA) {
   document.getElementById("reset").addEventListener("click", function () { gen++; S = fresh(); render(); main.scrollTop = 0; });
   render();
 
-  /* ---------- Auto tour: a cursor that clicks through the demo ---------- */
+  /* ---------- Feature slides: a short clip per feature, clicked through by the cursor ---------- */
+  // Each slide starts from a clean demo, plays its clicks, holds, then the next slide starts.
   var cursor = document.getElementById("cursor"), tourBtn = document.getElementById("tour-btn"), side = document.querySelector(".side");
-  var STEPS = [
-    ["[data-intro=try]", 1200], ["[data-run=batch_email]", 3600], ["[data-send]", 2200], ["[data-run=call]", 2600], ["[data-callstart]", 12800],
-    ["[data-intro=day]", 1200], ["[data-act=late]", 2600], [".brow [data-view=dups]", 1500], ["[data-merge]", 1600], ["[data-merge]", 1600],
-    [".navb[data-view=calendar]", 1300], ["[data-invites=approve]", 1800], [".navb[data-view=ask]", 1100],
-    ["[data-ask='1']", 2800], [".navb[data-view=home]", 1200], ["#reset", 1500]
+  var slidesEl = document.getElementById("slides"), slideText = document.getElementById("slide-text");
+  var SLIDES = [
+    { title: "Your day, sorted", text: "Every morning: who to call, which gifts look late, and what needs review.", steps: [], hold: 4500 },
+    { title: "Emails drafted", text: "The agent writes personal emails from your own impact stories. Nothing sends until you approve.",
+      steps: [["[data-intro=try]", 900], ["[data-run=batch_email]", 3400], ["[data-send]", 2000]] },
+    { title: "Calls prepared", text: "A call sheet before every call, and a summary with next steps after it.",
+      steps: [["[data-intro=try]", 900], ["[data-run=call]", 2400], ["[data-callstart]", 7000]] },
+    { title: "Late gifts caught", text: "Declined cards and missed monthly gifts turn into calls to make, failed ones first.",
+      steps: [["[data-act=late]", 3200]] },
+    { title: "Duplicates merged", text: "The same donor found twice, side by side. You approve every merge, and you can undo it.",
+      steps: [[".brow [data-view=dups]", 1400], ["[data-merge]", 2600]] },
+    { title: "Ask anything", text: "Ask about your donors in plain English. Your own records answer.",
+      steps: [[".navb[data-view=ask]", 1000], ["[data-ask='1']", 3200]] }
   ];
-  var tour = { on: true, token: 0, step: 0, visible: false, left: false, pos: { x: 40, y: 40 }, idle: null };
+  var tour = { on: true, token: 0, idx: 0, visible: false, left: false, pos: { x: 40, y: 40 }, idle: null };
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function slideMs(sl) { return sl.steps.reduce(function (t, st) { return t + 1050 + st[1]; }, 0) + (sl.hold || 1500); }
+  slidesEl.innerHTML = SLIDES.map(function (sl, i) {
+    return '<button class="slide" type="button" role="tab" data-slide="' + i + '" aria-selected="false" style="--dur:' + slideMs(sl) + 'ms"><b>' + (i + 1) + '</b>' + esc(sl.title) + '<i></i></button>';
+  }).join("");
+  function setActive(i) {
+    [].forEach.call(slidesEl.querySelectorAll(".slide"), function (b, k) {
+      b.setAttribute("aria-selected", String(k === i));
+      var bar = b.querySelector("i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+      if (k === i) slidesEl.scrollLeft = Math.max(0, b.offsetLeft - 16);
+    });
+    slideText.textContent = SLIDES[i].text;
+  }
   function ensureVisible(el) {
     if (side.contains(el)) { side.scrollLeft = Math.max(0, el.offsetLeft - 40); return; }
     var host = el.closest(".main, .drawer"); if (!host) return;
@@ -413,25 +434,38 @@ export function mountLandingStory(root, DATA) {
   async function run(token) {
     var ok = function () { return tour.on && tour.visible && token === tour.token; };
     while (ok()) {
-      var st = STEPS[tour.step % STEPS.length]; tour.step++;
-      if (st[0] === "#reset") { await wait(st[1]); if (!ok()) return; gen++; S = fresh(); render(); main.scrollTop = 0; continue; }
-      var el = app.querySelector(st[0]);
-      if (!el) continue;
-      ensureVisible(el); await wait(60); if (!ok()) return;
-      moveTo(el); await wait(850); if (!ok()) return;
-      cursor.classList.add("press"); ripple(); await wait(140); cursor.classList.remove("press");
-      if (!ok()) return;
-      el.click(); await wait(st[1]);
+      var sl = SLIDES[tour.idx];
+      setActive(tour.idx);
+      gen++; S = fresh(); render(); main.scrollTop = 0;
+      for (var k = 0; k < sl.steps.length; k++) {
+        var el = app.querySelector(sl.steps[k][0]);
+        if (!el) continue;
+        ensureVisible(el); await wait(60); if (!ok()) return;
+        moveTo(el); await wait(850); if (!ok()) return;
+        cursor.classList.add("press"); ripple(); await wait(140); cursor.classList.remove("press");
+        if (!ok()) return;
+        el.click(); await wait(sl.steps[k][1]); if (!ok()) return;
+      }
+      await wait(sl.hold || 1500); if (!ok()) return;
+      tour.idx = (tour.idx + 1) % SLIDES.length;
     }
   }
-  function setBtn() { tourBtn.textContent = tour.on ? "Pause tour" : "Play tour"; tourBtn.setAttribute("aria-pressed", String(tour.on)); }
+  function setBtn() {
+    tourBtn.textContent = tour.on ? "Pause" : "Play"; tourBtn.setAttribute("aria-pressed", String(tour.on));
+    slidesEl.classList.toggle("paused", !tour.on);
+  }
   function startTour() { if (!tour.on || !tour.visible) return; cursor.hidden = false; tour.token++; run(tour.token); }
   function pauseTour() { tour.on = false; tour.token++; cursor.hidden = true; setBtn(); }
   function playTour() { tour.on = true; setBtn(); startTour(); }
-  setBtn();
+  setBtn(); setActive(0);
   tourBtn.addEventListener("click", function () { clearTimeout(tour.idle); if (tour.on) pauseTour(); else playTour(); });
+  // Picking a slide plays it now and carries on from there.
+  slidesEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-slide]"); if (!b) return;
+    clearTimeout(tour.idle); tour.idx = +b.dataset.slide; playTour();
+  });
   // A real click or key press inside the app hands control to the visitor (scrolling the page does not).
-  // After 15 s without one, the tour picks up again.
+  // After 15 s without one, the slides pick up again.
   ["pointerdown", "keydown"].forEach(function (ev) {
     app.addEventListener(ev, function (e) {
       if (!e.isTrusted) return;
@@ -443,8 +477,8 @@ export function mountLandingStory(root, DATA) {
   new IntersectionObserver(function (entries) {
     tour.visible = entries[0].isIntersecting;
     if (tour.visible) {
-      // Back in view while the tour owns the demo: start over, so every visit opens with the agent's runs.
-      if (tour.on && tour.left) { tour.step = 0; gen++; S = fresh(); render(); main.scrollTop = 0; }
+      // Back in view while the slides own the demo: start over from the first slide.
+      if (tour.on && tour.left) tour.idx = 0;
       tour.left = false;
       startTour();
     } else {

@@ -64,22 +64,24 @@ def walk(page, base, name, w, h, out, bundle):
     # C: the tour plays by itself (from the top, even after the header links scrolled past it), then hands over
     page.locator("#app").scroll_into_view_if_needed()
     page.wait_for_timeout(3000)
-    r["C_restart_on_return"] = (page.locator("[data-intro=try][aria-pressed=true]").count() == 1
-                                and page.locator("#thread > *").count() <= 2)
+    r["C_restart_on_return"] = page.locator(".slide[aria-selected=true]").get_attribute("data-slide") in ("0", "1")
     trail = []
     for _ in range(12):
         page.wait_for_timeout(1000)
         trail.append(page.locator("#addr").inner_text() + "|" + str(page.locator("#thread > *").count())
                      + "|" + str(page.locator("[data-intro=try][aria-pressed=true]").count())
-                     + "|" + str(len(page.locator("#main").inner_text()) // 40))
+                     + "|" + str(len(page.locator("#main").inner_text()) // 40)
+                     + "|s" + str(page.locator(".slide[aria-selected=true]").get_attribute("data-slide")))
     r["C_trail"] = trail
     r["C_cursor_visible"] = page.locator("#cursor").is_visible()
     r["C_tour_steps_seen"] = len(set(trail))
     page.screenshot(path=str(out / f"{name}-demo.png"))
     page.locator(".navb[data-view=donors]").click()
     page.wait_for_timeout(600)
-    r["C_paused_on_click"] = page.locator("#tour-btn").inner_text() == "Play tour"
-    r["C_tour"] = r["C_cursor_visible"] and r["C_tour_steps_seen"] >= 3 and r["C_paused_on_click"] and r["C_restart_on_return"]
+    r["C_paused_on_click"] = page.locator("#tour-btn").get_attribute("aria-pressed") == "false"
+    r["C_slides_seen"] = len({x.split("|s")[-1] for x in trail})
+    r["C_tour"] = (r["C_cursor_visible"] and r["C_tour_steps_seen"] >= 3 and r["C_slides_seen"] >= 2
+                   and r["C_paused_on_click"] and r["C_restart_on_return"])
     # More real use: duplicates merge, ask an example (all in memory)
     page.locator(".navb[data-view=dups]").click()
     page.locator("[data-merge]").click()
