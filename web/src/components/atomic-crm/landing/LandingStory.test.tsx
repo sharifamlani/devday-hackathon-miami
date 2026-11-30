@@ -24,7 +24,7 @@ describe("Landing story (sections below the upload screen)", () => {
     await expect
       .element(
         screen.getByRole("heading", {
-          name: "Watch it work. Then try it yourself.",
+          name: "Gatherly runs your fundraising so you can run your mission.",
         }),
       )
       .toBeInTheDocument();
@@ -34,7 +34,7 @@ describe("Landing story (sections below the upload screen)", () => {
     expect(headings).toEqual([
       "Know who needsto hear from you.",
       "Donors rarely say goodbye. They just stop giving.",
-      "Watch it work. Then try it yourself.",
+      "Gatherly runs your fundraising so you can run your mission.",
       "Turn messy files into a clean, organized CRM",
       "Bring your donor list.",
     ]);
