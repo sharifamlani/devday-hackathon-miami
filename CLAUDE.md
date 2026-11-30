@@ -186,3 +186,7 @@ code. Smoke:
 - `pnpm build` (or `tsc --noEmit` if the local build is flaky) before every `vercel --prod --yes`.
 - Edit docs with targeted replacements, never a full-file rewrite.
 - When a claim is challenged, re-derive it; don't defend it.
+- **Look at every visual change before saying it's done (Sharif, Nov 30).** Open the page, take screenshots at
+  desktop and 390 px, and put them side by side with the before (freeze animations so both show the same frame).
+  Say what changed and check it against what was asked. Passing tests, a passing walk script, or "it looks softer"
+  are not proof: on Nov 30 a "smooth the yellow fade" fix washed the yellow out and still passed every check.
