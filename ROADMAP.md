@@ -4,7 +4,7 @@
 > one cell at a time, in the same commit as the work (or right after a PR merges).
 > **This roadmap is canon.** If `plan.md`, a brief or a message disagrees, this file wins or the other doc
 > gets corrected. `plan.md` holds the *why* and the specs; this file holds the *order* and the *status*.
-> v0.19 · Mon Nov 30, 2026 · previous version archived at `docs/_archive/ROADMAP_v0.2_pre_build_restructure.md`
+> v0.20 · Mon Nov 30, 2026 · previous version archived at `docs/_archive/ROADMAP_v0.2_pre_build_restructure.md`
 
 ---
 
@@ -307,6 +307,8 @@ feasibility and reasoning · presentation. (`docs/event-brief.md` Q3)
 - `docs/hackathon-kit/lessons-learned.md`: 12 rules from past events
 
 ## §6 Changelog
+
+- **v0.20 · Mon Nov 30, 2026:** fix to v0.19: the hero yellow is back at full strength (v0.19's tall fade and lower opacity washed it out); only a thin 32 px band at the bottom edge fades into the page. `verify-landing.py` now fails if the yellow is dimmed or the fade grows; CLAUDE.md: look at every visual change side by side before calling it done.
 
 - **v0.19 · Mon Nov 30, 2026:** 11.3 follow-up from advisor feedback: softer hero yellow that fades into the page; a clearer "without Gatherly" (tilted duplicate cards with red flags, the lost $40 monthly gift); the demo plays as 6 feature slides (Your day, Emails drafted, Calls prepared, Late gifts caught, Duplicates merged, Ask anything) instead of one long tour.
 

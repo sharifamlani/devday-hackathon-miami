@@ -44,7 +44,11 @@ def walk(page, base, name, w, h, out, bundle):
     # The hero's background colors always drift: no pause button, animation running
     anim = page.evaluate("(()=>{const s=getComputedStyle(document.querySelector('.kindred-landing'),'::before');return [s.animationName,s.animationPlayState]})()")
     r["hero_colors"] = anim
-    r["colors_always_on"] = anim == ["kindred-color-drift", "running"] and page.get_by_text("Pause colors").count() == 0
+    # ...at full strength: the yellow layer is opaque and the bottom fade is a thin band (a tall fade hid it once)
+    look = page.evaluate("(()=>{const h=document.querySelector('.kindred-landing');const b=getComputedStyle(h,'::before'),a=getComputedStyle(h,'::after');return [b.opacity, b.filter, parseFloat(a.height)||0]})()")
+    r["hero_yellow"] = look
+    r["colors_always_on"] = (anim == ["kindred-color-drift", "running"] and page.get_by_text("Pause colors").count() == 0
+                             and look[0] == "1" and "saturate(1.2)" in look[1] and look[2] <= 48)
     r["A_upload_visible"] = r["A_upload_visible"] and r["colors_always_on"]
     # B: sections in order
     heads = page.eval_on_selector_all("main h1, main h2", "e=>e.map(x=>x.innerText.replace(/\\s+/g,' ').trim())")
